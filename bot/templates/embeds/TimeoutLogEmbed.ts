@@ -1,6 +1,6 @@
 import { Client, EmbedBuilder } from "discord.js";
 import type { Timeout } from "../../models/Timeout";
-import { GetVerifiedUser } from "../../database/database";
+import { GetVerifiedUser } from "../../database/gamejam-database";
 
 export default async function timeoutLogEmbed(client: Client, timeout: Timeout) {
     const guild = client.guilds.cache.get(timeout.guild_id);

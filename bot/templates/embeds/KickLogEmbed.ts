@@ -1,6 +1,6 @@
 import { Client, EmbedBuilder } from "discord.js";
 import type { Kick } from "../../models/Kick";
-import { GetVerifiedUser } from "../../database/database";
+import { GetVerifiedUser } from "../../database/gamejam-database";
 
 export default async function BanLogEmbed(client: Client, kick: Kick) {
     const guild = client.guilds.cache.get(kick.guild_id);

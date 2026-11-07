@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, CommandInteraction, PermissionFlagsBits, GuildMember } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
-import { AddUserKick } from "../../../database/database";
+import { AddUserKick } from "../../../database/gamejam-database";
 import { LogKick } from "../../../services/logs";
 
 export async function hb_init() {
@@ -17,7 +17,7 @@ export const command = new SlashCommandBuilder()
             .setDescription("Reason for kick. This will be displayed to the user.")
             .setRequired(true)
     )
-    .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers);
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
 
 export async function execute(interaction: CommandInteraction) {
     if (!interaction.guild) {

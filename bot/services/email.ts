@@ -1,4 +1,4 @@
-import { GetGuildSettings } from "../database/database";
+import { GetGuildSettings } from "../database/gamejam-database";
 import type { SendVerificationEmailRequest } from "../models/SendVerificationEmailRequest";
 
 export async function SendVerificationEmail(guild_id: string, email: string, verificationCode: string): Promise<string | null> {

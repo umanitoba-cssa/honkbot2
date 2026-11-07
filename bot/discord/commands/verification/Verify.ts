@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, CommandInteraction, TextChannel, ButtonBuilder, ButtonStyle, ActionRowBuilder, ButtonInteraction } from "discord.js";
 import { RegisterButtonHandler, RegisterCommand } from "../../../data/Registry";
-import { GetGuildSettings, GetPendingVerification } from "../../../database/database";
+import { GetGuildSettings, GetPendingVerification } from "../../../database/gamejam-database";
 import { VerifyStudentModal } from "../../modals/verification/VerifyStudentModal";
 import { Events } from "../../../data/Events";
 import { TryVerifyUser } from "../../../services/verify";

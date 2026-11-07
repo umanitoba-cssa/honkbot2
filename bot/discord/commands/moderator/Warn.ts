@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, CommandInteraction, PermissionFlagsBits, GuildMember } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
-import { AddUserBan, AddUserWarning, GetGuildSettings, GetStrikeCount } from "../../../database/database";
+import { AddUserBan, AddUserWarning, GetGuildSettings, GetStrikeCount } from "../../../database/gamejam-database";
 import { LogBan, LogWarning } from "../../../services/logs";
 
 export async function hb_init() {

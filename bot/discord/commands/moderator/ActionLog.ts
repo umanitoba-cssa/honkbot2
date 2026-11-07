@@ -7,7 +7,7 @@ import {
 } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
 import UserInfoEmbed from "../../../templates/embeds/UserInfoEmbed";
-import { GetModBans, GetModModnotes, GetVerifiedUser, GetModWarnings } from "../../../database/database";
+import { GetModBans, GetModModnotes, GetVerifiedUser, GetModWarnings } from "../../../database/gamejam-database";
 import ModNoteLogEmbed from "../../../templates/embeds/ModNoteLogEmbed";
 import WarningLogEmbed from "../../../templates/embeds/WarnLogEmbed";
 import BanLogEmbed from "../../../templates/embeds/BanLogEmbed";

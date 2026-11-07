@@ -1,5 +1,5 @@
 import { Client, Message, EmbedBuilder, ChannelType, Events, GuildMember, User } from "discord.js";
-import { AddModMail, GetGuildSettings } from "../database/database";
+import { AddModMail, GetGuildSettings } from "../database/gamejam-database";
 import { LogModMail } from "../services/logs";
 
 export const name: Events = Events.MessageCreate;

@@ -1,7 +1,7 @@
 import { SlashCommandBuilder, CommandInteraction, PermissionFlagsBits, GuildMember } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
 import UserInfoEmbed from "../../../templates/embeds/UserInfoEmbed";
-import { GetVerifiedUser } from "../../../database/database";
+import { GetVerifiedUser } from "../../../database/gamejam-database";
 
 export async function hb_init() {
     RegisterCommand(command, execute);

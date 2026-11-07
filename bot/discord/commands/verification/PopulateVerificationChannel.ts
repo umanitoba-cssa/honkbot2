@@ -1,21 +1,20 @@
 import { SlashCommandBuilder, CommandInteraction, PermissionFlagsBits, TextChannel, ButtonBuilder, ButtonStyle, ActionRowBuilder, ButtonInteraction } from "discord.js";
 import { RegisterButtonHandler, RegisterCommand } from "../../../data/Registry";
-import { GetGuildSettings } from "../../../database/database";
+import { GetGuildSettings } from "../../../database/gamejam-database";
 import { VerifyStudentModal } from "../../modals/verification/VerifyStudentModal";
 import { Events } from "../../../data/Events";
-import { VerifyAlumniModal } from "../../modals/verification/VerifyAlumniModal";
+import { VerifyGuestModal } from "../../modals/verification/VerifyGuestModal";
 
 export async function hb_init() {
     RegisterCommand(command, execute);
     RegisterButtonHandler(Events.Button.VerifyStudent, handleVerifyStudent);
-    RegisterButtonHandler(Events.Button.VerifyAlumni, handleVerifyAlumni);
-    // RegisterButtonHandler(Events.Button.VerifyInstructor, handleVerifyInstructor);
+    RegisterButtonHandler(Events.Button.VerifyGuest, handleVerifyGuest);
 }
 
 const command = new SlashCommandBuilder()
     .setName('populate-verification-channel')
     .setDescription('Add verification buttons to `verification_info_channel_id`')
-    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels);
 
 async function execute(interaction: CommandInteraction) {
     if (!interaction.guildId) {
@@ -43,27 +42,21 @@ async function execute(interaction: CommandInteraction) {
 
     const btnStudent = new ButtonBuilder()
         .setCustomId(Events.Button.VerifyStudent)
-        .setLabel('I am currently a Student')
+        .setLabel('I am a UM Student')
         .setStyle(ButtonStyle.Success);
 
-    const btnAlumni = new ButtonBuilder()
-        .setCustomId(Events.Button.VerifyAlumni)
-        .setLabel('I am an Alumni')
-        .setStyle(ButtonStyle.Primary);
-
-    // const btnInstructor = new ButtonBuilder()
-    //     .setCustomId(Events.Button.VerifyInstructor)
-    //     .setLabel('I am an Instructor')
-    //     .setStyle(ButtonStyle.Secondary);
+    const btnGuest = new ButtonBuilder()
+        .setCustomId(Events.Button.VerifyGuest)
+        .setLabel('I am an external Student')
+        .setStyle(ButtonStyle.Secondary);
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
         btnStudent,
-        btnAlumni,
-        // btnInstructor
+        btnGuest
     );
     
     verification_channel.send({
-        content: 'To gain full access to this server, you must verify your status at the University of Manitoba. ' 
+        content: 'To gain full access to this server, you must verify provide a valid school email. ' 
                 + 'This helps us create a safe space for our community and keep all students accountable.'
                 + '\n\nPlease choose the option below which best describes you:',
         components: [row]
@@ -76,11 +69,6 @@ async function handleVerifyStudent(interaction: ButtonInteraction) {
     await VerifyStudentModal.show(interaction);
 }
 
-async function handleVerifyAlumni(interaction: ButtonInteraction) {
-    //await interaction.reply({ content: 'Alumni verification is not yet available. DM the bot to connect with the moderators for more information.', ephemeral: true });
-    await VerifyAlumniModal.show(interaction);
-}
-
-async function handleVerifyInstructor(interaction: ButtonInteraction) {
-    await interaction.reply({ content: 'Instructor verification is not yet available. DM the bot to connect with the moderators for more information.', ephemeral: true });
+async function handleVerifyGuest(interaction: ButtonInteraction) {
+    await VerifyGuestModal.show(interaction);
 }

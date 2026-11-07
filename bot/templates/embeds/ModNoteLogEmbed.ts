@@ -1,6 +1,6 @@
 import { Client, EmbedBuilder } from "discord.js";
 import type { Modnote } from "../../models/Modnote";
-import { GetVerifiedUser } from "../../database/database";
+import { GetVerifiedUser } from "../../database/gamejam-database";
 
 export default async function ModNoteLogEmbed(client: Client, modnote: Modnote) {
     const guild = client.guilds.cache.get(modnote.guild_id);

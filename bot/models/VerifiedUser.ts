@@ -4,32 +4,22 @@ interface VerifiedUserBase {
     user_id: string
     name: string
     email: string
+    school_name: string
+    food_preferences?: string
+    meals?: "lunch" | "dinner" | "both"
+    // github_username: string
 }
 
 export interface VerifiedStudent extends VerifiedUserBase {
     type: "student"
-    program: string
-    year: number
-    student_id: string
-}
-
-export interface VerifiedAlumni extends VerifiedUserBase {
-    type: "alumni"
-    program: string
-    alumni_year_graduated: number
-}
-
-export interface VerifiedInstructor extends VerifiedUserBase {
-    type: "instructor"
-    instructor_courses_taught: string
-    instructor_courses_enrolled: string
 }
 
 export interface VerifiedGuest extends VerifiedUserBase {
-    type: "guest"
+    type: "student"
 }
 
-export type VerifiedUser = VerifiedStudent | VerifiedAlumni | VerifiedInstructor | VerifiedGuest
+
+export type VerifiedUser = VerifiedStudent | VerifiedGuest
 export type PendingVerification = VerifiedUser & {
     expires: Date
 }

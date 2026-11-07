@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, CommandInteraction, PermissionFlagsBits, GuildMember } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
-import { AddUserTimeout } from "../../../database/database";
+import { AddUserTimeout } from "../../../database/gamejam-database";
 import { LogTimeout } from "../../../services/logs";
 
 export async function hb_init() {
@@ -18,7 +18,7 @@ export const command = new SlashCommandBuilder()
             .setDescription("Reason for timeout. This will be displayed to the user.")
             .setRequired(true)
     )
-    .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers);
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
 
 export async function execute(interaction: CommandInteraction) {
     if (!interaction.guild) {

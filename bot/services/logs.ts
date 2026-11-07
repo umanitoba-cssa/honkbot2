@@ -1,7 +1,7 @@
-import { EmbedBuilder, type CommandInteraction, type GuildMember, Client, Guild, ButtonBuilder, ActionRowBuilder, ButtonStyle, type MessageActionRowComponentBuilder, type ButtonInteraction } from "discord.js";
+import { EmbedBuilder, type CommandInteraction, type GuildMember, Client, Guild, ButtonBuilder, ActionRowBuilder, ButtonStyle, type MessageActionRowComponentBuilder } from "discord.js";
 import type { PendingVerification, VerifiedUser } from "../models/VerifiedUser";
 import type GuildSettings from "../models/GuildSettings";
-import { GetGuildSettings, GetVerifiedUser } from "../database/database";
+import { GetGuildSettings, GetVerifiedUser } from "../database/gamejam-database";
 import type { Warning } from "../models/Warning";
 import type { Ban } from "../models/Ban";
 import type { Kick } from "../models/Kick";
@@ -15,10 +15,9 @@ import ModNoteLogEmbed from "../templates/embeds/ModNoteLogEmbed";
 import ModMailLogEmbed from "../templates/embeds/ModMailLogEmbed";
 import VerificationLogEmbed from "../templates/embeds/VerificationLogEmbed";
 import type { ModMail } from "../models/ModMail";
-import AlumniVerificationLogEmbed from "../templates/embeds/AlumniVerificationLogEmbed";
 import ReVerificationLogEmbed from "../templates/embeds/ReVerificationLogEmbed";
 
-export async function SendModLogEmbed(guild: Guild, embed: EmbedBuilder | undefined) {
+async function SendModLogEmbed(guild: Guild, embed: EmbedBuilder | undefined) {
     if (!guild || !embed) {
         return;
     }
@@ -65,8 +64,8 @@ async function SendModMailEmbed(guild: Guild, embed: EmbedBuilder | undefined) {
     await modMailChannel.send({ embeds: [embed] });
 }
 
-async function SendVerificationEmbed(guild: Guild, embedOrMessage: EmbedBuilder | { embeds: EmbedBuilder[], components: ActionRowBuilder<ButtonBuilder>[] } | undefined) {
-    if (!guild || !embedOrMessage) {
+async function SendVerificationEmbed(guild: Guild, embed: EmbedBuilder | undefined) {
+    if (!guild || !embed) {
         return;
     }
 
@@ -82,13 +81,7 @@ async function SendVerificationEmbed(guild: Guild, embedOrMessage: EmbedBuilder 
         return;
     }
 
-    // Check if it's the new format with embeds and components
-    if ('embeds' in embedOrMessage && 'components' in embedOrMessage) {
-        await verificationLogChannel.send(embedOrMessage);
-    } else {
-        // Old format - just an embed
-        await verificationLogChannel.send({ embeds: [embedOrMessage] });
-    }
+    await verificationLogChannel.send({ embeds: [embed] });
 }
 
 export async function LogBan(interaction: CommandInteraction, ban: Ban) {
@@ -138,7 +131,7 @@ export async function LogModMail(guild: Guild, modmail: ModMail) {
 }
 
 export async function LogVerification(
-    interaction: CommandInteraction | ButtonInteraction,
+    interaction: CommandInteraction,
     pending: PendingVerification
 ) {
     const guild = interaction.guild;
@@ -154,16 +147,5 @@ export async function LogReVerification(
 ) {
     if (guild) {
         SendVerificationEmbed(guild, await ReVerificationLogEmbed(guild.client, verified_user));
-    }
-}
-
-export async function LogPendingVerification(
-    interaction: CommandInteraction | ButtonInteraction,
-    pending: PendingVerification
-) {
-    const guild = interaction.guild;
-
-    if (guild) {
-        SendVerificationEmbed(guild, await AlumniVerificationLogEmbed(guild.client, pending));
     }
 }

@@ -1,6 +1,6 @@
 import { Client, EmbedBuilder } from "discord.js";
 import type { Warning } from "../../models/Warning";
-import { GetVerifiedUser } from "../../database/database";
+import { GetVerifiedUser } from "../../database/gamejam-database";
 
 export default async function WarningLogEmbed(client: Client, warning: Warning) {
     const guild = client.guilds.cache.get(warning.guild_id);

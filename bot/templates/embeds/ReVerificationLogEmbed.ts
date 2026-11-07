@@ -20,29 +20,9 @@ export default async function ReVerificationLogEmbed(client: Client, verified_us
         .addFields(
             { name: "Name", value: verified_user.name, inline: true },
             { name: "Handle", value: `<@${member.id}>`, inline: true },
-            { name: "Type", value: verified_user.type, inline: true }
+            { name: "Type", value: verified_user.type, inline: true },
+            { name: "School", value: verified_user.school_name, inline: true }
         )
         .addFields({ name: "Email", value: verified_user.email, inline: true });
-
-    switch (verified_user.type) {
-        case "student":
-            embed.addFields(
-                { name: "Program", value: verified_user.program, inline: true },
-                { name: "Year", value: verified_user.year.toString(), inline: true }
-            );
-            break;
-        case "alumni":
-            embed.addFields(
-                { name: "Grad Year", value: verified_user.alumni_year_graduated.toString(), inline: true }
-            );
-            break;
-        case "instructor":
-            embed.addFields(
-                { name: "Courses Taught", value: verified_user.instructor_courses_taught, inline: true },
-                { name: "Courses Enrolled", value: verified_user.instructor_courses_enrolled, inline: true }
-            );
-            break;
-    }
-
     return embed;
 }

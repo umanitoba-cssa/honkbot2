@@ -20,29 +20,9 @@ export default async function VerificationLogEmbed(client: Client, pending: Pend
         .addFields(
             { name: "Name", value: pending.name, inline: true },
             { name: "Handle", value: `<@${member.id}>`, inline: true },
-            { name: "Type", value: pending.type, inline: true }
+            { name: "Type", value: pending.type, inline: true },
+            { name: "School", value: pending.school_name, inline: true }
         )
         .addFields({ name: "Email", value: pending.email, inline: true });
-
-    switch (pending.type) {
-        case "student":
-            embed.addFields(
-                { name: "Program", value: pending.program, inline: true },
-                { name: "Year", value: pending.year.toString(), inline: true }
-            );
-            break;
-        case "alumni":
-            embed.addFields(
-                { name: "Grad Year", value: pending.alumni_year_graduated.toString(), inline: true }
-            );
-            break;
-        case "instructor":
-            embed.addFields(
-                { name: "Courses Taught", value: pending.instructor_courses_taught, inline: true },
-                { name: "Courses Enrolled", value: pending.instructor_courses_enrolled, inline: true }
-            );
-            break;
-    }
-
     return embed;
 }

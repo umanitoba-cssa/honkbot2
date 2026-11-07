@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, CommandInteraction, PermissionFlagsBits, GuildMember } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
-import { AddModnote } from "../../../database/database";
+import { AddModnote } from "../../../database/gamejam-database";
 import { LogModnote } from "../../../services/logs";
 
 export async function hb_init() {
