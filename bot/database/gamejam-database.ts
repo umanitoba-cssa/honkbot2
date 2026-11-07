@@ -87,10 +87,10 @@ export async function CreateTeamEntry(
 	team_name: string,
 	team_id: string,
 	team_member_1: string,
-	team_member_2: string,
-	team_member_3: string,
-	team_member_4: string,
-	team_member_5: string,
+	team_member_2: string = "",
+	team_member_3: string = "",
+	team_member_4: string = "",
+	team_member_5: string = "",
 	// team_member_6: string,
 ): Promise<void> {
 	const pb = await getPb();

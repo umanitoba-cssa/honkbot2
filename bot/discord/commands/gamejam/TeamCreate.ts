@@ -3,10 +3,6 @@ import {
 	CommandInteraction,
 	PermissionFlagsBits,
 	GuildMember,
-	EmbedBuilder,
-	roleMention,
-	Role,
-	Guild,
 	ChannelType,
 } from "discord.js";
 import { RegisterCommand } from "../../../data/Registry";
@@ -51,13 +47,21 @@ export async function execute(interaction: CommandInteraction) {
 	const team_member_4 = interaction.options.get("team_member_4")?.member as GuildMember || null;
 	// const team_member_5 = interaction.options.get("team_member_5")?.member as GuildMember || null;
 
+	// Remove duplicates 
+	const members = new Set<string>(
+		[
+			member.id,
+			team_member_1?.id,
+			team_member_2?.id,
+			team_member_3?.id,
+			team_member_4?.id
+		].filter((id): id is string => !!id) // Type guard filters out undefined
+	);
+
 	const already_in_team = async () => {
-		if (member && await CheckTeamUser(member.id)) return true;
-		if (team_member_1 !== null && await CheckTeamUser(team_member_1.id)) return true;
-		if (team_member_2 !== null && await CheckTeamUser(team_member_2.id)) return true;
-		if (team_member_3 !== null && await CheckTeamUser(team_member_3.id)) return true;
-		if (team_member_4 !== null && await CheckTeamUser(team_member_4.id)) return true;
-		// if (team_member_5 !== null && await CheckTeamUser(team_member_5.id)) return true;
+		for (const id of members) {
+			if (await CheckTeamUser(id)) return true;
+		}
 		return false;
 	}
 
@@ -66,7 +70,8 @@ export async function execute(interaction: CommandInteraction) {
 		return;
 	}
 
-	CreateTeamEntry(team_name, team_id, member.id, team_member_1?.id || "", team_member_2?.id || "", team_member_3?.id || "", team_member_4?.id || "");
+	const [m1, m2, m3, m4, m5] = members;
+	await CreateTeamEntry(team_name, team_id, m1, m2, m3, m4, m5);
 
 	let string_team_name: string = team_name + "";
 	let role_name: string = `${string_team_name} - ${team_id}`;
