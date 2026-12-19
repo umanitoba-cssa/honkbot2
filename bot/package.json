@@ -12,6 +12,6 @@
     "discord.js": "^14.25.1",
     "express": "^4.22.1",
     "octokit": "^4.1.4",
-    "pocketbase": "^0.20.3"
+    "pocketbase": "^0.29.0"
   }
 }

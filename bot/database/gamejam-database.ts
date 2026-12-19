@@ -29,8 +29,11 @@ const getPb = async (): Promise<PocketBase> => {
 		console.log("Using email:", process.env.POCKETBASE_EMAIL);
 
 		_pb = new PocketBase(process.env.POCKETBASE_HOST);
-		await _pb.admins.authWithPassword(process.env.POCKETBASE_EMAIL, process.env.POCKETBASE_PASSWORD);
-		await _pb.autoCancellation(false);
+		_pb.autoCancellation(false);
+		await _pb.collection("_superusers").authWithPassword(
+			process.env.POCKETBASE_EMAIL,
+			process.env.POCKETBASE_PASSWORD
+		);
 	}
 
 	return _pb;
